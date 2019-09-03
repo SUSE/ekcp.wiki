@@ -2,6 +2,6 @@ EKCP is meant to be deployed under a local or a development network, as it doesn
 
 Deployment guides:
 
-* Single-node setup
+* [[Single-node setup]]
 * [[Multi-node setup|Federation]]
 * Access to your cluster network
