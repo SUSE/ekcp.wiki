@@ -1,7 +1,10 @@
+Follow [[Single-node setup]] and clone the ekcp repo. Create a docker-compose file for your needs:
+
 Master-slave in a single node:
 
-`docker-compose-master-slave.yml:`
-```yaml
+
+```
+$> cat > docker-compose-master-slave.yml <<EOF
 version: '3'
 services:
   ekcp-slave:
@@ -54,12 +57,14 @@ services:
     deploy:
       restart_policy:
         condition: on-failure
+EOF
 ```
+    $> docker-compose -f docker-compose-master-slave.yml up -d
 
 Slave for an already existing federation:
 
-`docker-compose-slave.yml:`
-```yaml
+```
+$> cat > docker-compose-slave.yml <<EOF
 version: '3'
 services:
   ekcp-slave:
@@ -77,4 +82,7 @@ services:
     deploy:
       restart_policy:
         condition: on-failure
+EOF
 ```
+    $> docker-compose -f docker-compose-slave.yml up -d
+
