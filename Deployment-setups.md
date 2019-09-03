@@ -4,3 +4,4 @@ Deployment guides:
 
 * Single-node setup
 * [[Multi-node setup|Federation]]
+* Access to your cluster network
