@@ -82,6 +82,26 @@ services:
     deploy:
       restart_policy:
         condition: on-failure
+  nats:
+    image: nats:latest
+    ports:
+      - "4222:4222"
+      - "6222:6222"
+      - "8222:8222"
+    deploy:
+      restart_policy:
+        condition: on-failure
+  gorouter:
+    build: gorouter
+    ports:
+      - "8081:8081"
+      - "8082:8082"
+      - "8083:8083"
+    links:
+      - nats
+    deploy:
+      restart_policy:
+        condition: on-failure
 EOF
 ```
     $> docker-compose -f docker-compose-slave.yml up -d
