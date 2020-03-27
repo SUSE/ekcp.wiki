@@ -74,6 +74,8 @@ services:
       - ROUTE_REGISTER=true
       - DOMAIN=nip.io
       - KUBEHOST=<external_ip>
+      - CLIENT_TIMEOUT_SECONDS=500 # Timeout for http requests
+      - EKCP_CONCURRENT_CLUSTERS=2 # Maximum concurrent kind cluster in the same node
       - FEDERATION_MASTER=http://<master_external_ip>:8030
     build: .
     network_mode: "host"
