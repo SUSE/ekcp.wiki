@@ -77,7 +77,7 @@ services:
       - CLIENT_TIMEOUT_SECONDS=500 # Timeout for http requests
       - EKCP_CONCURRENT_CLUSTERS=2 # Maximum concurrent kind cluster in the same node
       - FEDERATION_MASTER=http://<master_external_ip>:8030
-    build: .
+    image: quay.io/ekcp/ekcp
     network_mode: "host"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
@@ -94,7 +94,7 @@ services:
       restart_policy:
         condition: on-failure
   gorouter:
-    build: gorouter
+    image: quay.io/ekcp/gorouter
     ports:
       - "8081:8081"
       - "8082:8082"
